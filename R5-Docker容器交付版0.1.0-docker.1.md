@@ -9,7 +9,7 @@
 - [同版本源码 ZIP，直接从 GitHub 归档下载](https://github.com/Wen5555/OxStore/releases/download/v0.1.0-docker.1/OxStore-0.1.0-docker.1.zip)
 - [SHA256SUMS.txt](https://github.com/Wen5555/OxStore/releases/download/v0.1.0-docker.1/SHA256SUMS.txt)
 
-源码提交：[192d8e4](https://github.com/Wen5555/OxStore/commit/192d8e4227f46cb323273fb376051e446f4ec199)，发布分支 `codex/docker-course-release`；[PR #3](https://github.com/Wen5555/OxStore/pull/3)供代码评审，尚未合并 main。包内 manifest 记录运行镜像身份，SHA256SUMS 记录各文件校验值；运行配置和测试密码未上传。
+源码提交：[192d8e4](https://github.com/Wen5555/OxStore/commit/192d8e4227f46cb323273fb376051e446f4ec199)，发布分支 `codex/docker-course-release`；[PR #3](https://github.com/Wen5555/OxStore/pull/3)已合并 main；本页包版本与原始证据保留发布时身份。包内 manifest 记录运行镜像身份，SHA256SUMS 记录各文件校验值；运行配置和测试密码未上传。
 
 ## 本次成果
 
@@ -45,3 +45,6 @@ docker compose up --no-build --pull never --wait --wait-timeout 240
 课程依据：[系统验收标准](https://github.com/sebestp/coursewise/wiki/系统验收标准)、[阶段性评审规范](https://github.com/sebestp/coursewise/wiki/阶段性评审-(I))。
 
 [返回成果物索引](https://github.com/Wen5555/OxStore/wiki/成果物索引)
+
+
+后续构建手册与2026-10-18测试收尾见[[R5-第2次评审成果说明]]，本次人工录屏待本人补充。
