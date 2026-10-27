@@ -36,6 +36,7 @@
 
 ## 测试
 - [R4-测试计划与报告](https://github.com/Wen5555/OxStore/wiki/R4%E2%80%90%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A)
+- [迭代2-测试计划与报告](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A)
 ## 部署
 
 ## 评审报告
