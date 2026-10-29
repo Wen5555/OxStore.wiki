@@ -45,4 +45,5 @@
 - [[第2次阶段性评审报告]]
 ### 迭代2
 * [迭代2 · 产品待办](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E4%BA%A7%E5%93%81%E5%BE%85%E5%8A%9E)
+* [迭代2 · 后续改进记录](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E5%90%8E%E7%BB%AD%E6%94%B9%E8%BF%9B%E8%AE%B0%E5%BD%95)
 - [[Sprint Backlog]]
