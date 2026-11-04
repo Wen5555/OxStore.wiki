@@ -48,4 +48,5 @@
 * [迭代2-个性化需求·产品待办](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E4%B8%AA%E6%80%A7%E5%8C%96%E9%9C%80%E6%B1%82%C2%B7%E4%BA%A7%E5%93%81%E5%BE%85%E5%8A%9E)
 * [[R2-迭代后改进记录]]
 - [[Sprint Backlog]]
-- [[迭代2-构建过程手册]]
+- [迭代2-构建过程手册](https://github.com/Wen5555/OxStore/wiki/iteration2-build-guide)
+
