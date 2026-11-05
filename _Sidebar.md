@@ -34,6 +34,7 @@
 
 ## 构建
 - [[构建部署与运行]]
+- [迭代2-构建过程手册](https://github.com/Wen5555/OxStore/wiki/iteration2-build-guide)
 
 ## 测试
 - [R4-测试计划与报告](https://github.com/Wen5555/OxStore/wiki/R4%E2%80%90%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A)
@@ -48,5 +49,5 @@
 * [迭代2-个性化需求·产品待办](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E4%B8%AA%E6%80%A7%E5%8C%96%E9%9C%80%E6%B1%82%C2%B7%E4%BA%A7%E5%93%81%E5%BE%85%E5%8A%9E)
 * [[R2-迭代后改进记录]]
 - [[Sprint Backlog]]
-- [迭代2-构建过程手册](https://github.com/Wen5555/OxStore/wiki/iteration2-build-guide)
+
 
