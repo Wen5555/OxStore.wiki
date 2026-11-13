@@ -37,6 +37,9 @@
 - [[迭代2·个性化需求‐需求规格说明书]]
 
 
+### 个性化需求
+- [[需求规格说明书V3]]
+
 ## 构建
 - [[构建部署与运行]]
 - [迭代2-构建过程手册](https://github.com/Wen5555/OxStore/wiki/iteration2-build-guide)
