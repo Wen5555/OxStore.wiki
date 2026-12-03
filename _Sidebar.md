@@ -41,6 +41,7 @@
 - [[需求规格说明书V2]]
 - [[迭代2·个性化需求‐需求规格说明书]]
 - [[需求规格说明书V3]]
+- [[挑战需求C‐需求规格说明书]]
 ### 产品待办
 * [迭代2 · 产品待办](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E4%BA%A7%E5%93%81%E5%BE%85%E5%8A%9E)
 * [迭代2-个性化需求·产品待办](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%E2%80%90%E4%B8%AA%E6%80%A7%E5%8C%96%E9%9C%80%E6%B1%82%C2%B7%E4%BA%A7%E5%93%81%E5%BE%85%E5%8A%9E)
