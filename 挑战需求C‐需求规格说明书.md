@@ -122,7 +122,7 @@
 
 ## 四、业务流程
 
-预选、加购、转收藏及商品发布、手动上下架的主体流程沿用 [需求规格说明书V3](需求规格说明书V3) 第 4.1、4.3、4.5 节。本节给出被挑战 C 改写或新增的流程。本节图中，长方形只写操作，状态只用圆角胶囊，菱形只写判断。
+预选、加购、转收藏及商品发布、手动上下架的主体流程沿用 [需求规格说明书V3](需求规格说明书V3) 第 4.1、4.3、4.5 节。本节给出被挑战 C 改写或新增的流程。本节图均为流程图：圆角框只表示开始和结束，长方形只写操作，菱形只写判断。状态名称不画成流程图节点，写在箭头上或见各节表。
 
 ### 4.1 顾客预选、结算与下单转入待支付
 
@@ -130,39 +130,30 @@
 
 ### 4.2 订单主状态推进与整单取消流程
 
-胶囊为状态、长方形为操作。
+圆角框只表示开始和结束。长方形为操作，菱形为判断。各状态仍以本节表为准；「客户下单」与「待支付」是两个状态，下单成功同一瞬间转入待支付，图中不把状态画成节点。
 
 ```mermaid
 flowchart TD
-  Start([开始]) --> OpCart["购物车下单事务成功"]
-  OpCart --> SOrder([客户下单])
-  SOrder --> OpInit["下单成功同一瞬间转入"]
-  OpInit --> SPayWait([待支付])
-  SPayWait --> OpPay["客户支付成功"]
-  OpPay --> SPaid([已支付])
-  SPayWait --> OpTimeout["系统超时自动取消"]
-  OpTimeout --> SCancel([已取消])
-  SPayWait --> OpCancelPayWait["客户或商家取消"]
-  OpCancelPayWait --> SCancel
-  SPaid --> OpConfirm["商家确认"]
-  OpConfirm --> SMerchant([商家确认])
-  SPaid --> OpCancelPaid["客户或商家取消"]
-  OpCancelPaid --> SCancel
-  SMerchant --> OpMarkStock["商家标记"]
-  OpMarkStock --> SStock([备货完成])
-  SMerchant --> OpCancelMerchant["客户或商家取消"]
-  OpCancelMerchant --> SCancel
-  SStock --> OpShip["商家选择物流服务商并填写运单号后标记"]
-  OpShip --> SShip([开始发货])
-  SStock --> OpCancelStock["客户或商家取消"]
-  OpCancelStock --> SCancel
-  SShip --> OpReceive["客户确认收货"]
-  OpReceive --> SDone([交易完成])
-  SShip --> OpCancelShip["仅商家取消且无售后申请"]
-  OpCancelShip --> SCancel
-  SDone --> End([结束])
-  SCancel --> End
+  Start([开始]) --> Order["客户提交购物车下单"]
+  Order -->|进入客户下单，同一瞬间转入待支付| WaitQ{"待支付期间如何处理"}
+  WaitQ -->|客户支付成功| PaidQ{"已支付后是否取消"}
+  WaitQ -->|系统超时自动取消| Cancel["取消订单"]
+  WaitQ -->|客户或商家取消| Cancel
+  PaidQ -->|客户或商家取消| Cancel
+  PaidQ -->|否| Confirm["商家确认订单"]
+  Confirm --> MerQ{"商家确认后是否取消"}
+  MerQ -->|客户或商家取消| Cancel
+  MerQ -->|否| Mark["商家标记备货完成"]
+  Mark --> StkQ{"备货完成后是否取消"}
+  StkQ -->|客户或商家取消| Cancel
+  StkQ -->|否| Ship["商家选择物流服务商并填写运单号后提交发货"]
+  Ship --> ShipQ{"是否仅商家取消且无售后申请"}
+  ShipQ -->|是| Cancel
+  ShipQ -->|否| Receive["客户确认收货"]
+  Receive --> End([结束])
+  Cancel --> End
 ```
+
 
 「客户下单」保留，与「待支付」是两个状态；转入「待支付」属于下单初始化，不算履约自动流转。履约状态「商家确认 → 备货完成 → 开始发货」必须由商家人工逐格推进，不能跳步、回退或自动流转。未支付订单商家不能确认。「交易完成」仅由客户在系统内确认收货触发，废除商家点击「交易完成」。物流状态变为「已签收」不自动完成订单；客户确认收货也不要求物流已签收。已取消不可恢复。
 
@@ -209,9 +200,8 @@ flowchart TD
   P -->|成功| R{"取消是否已经先成功"}
   R -->|是| S["本次支付失败并提示订单已取消"]
   S --> Z
-  R -->|否| T["只记录一次支付成功"]
-  T --> SPaid([已支付])
-  SPaid --> Z
+  R -->|否| T["记录本次支付成功"]
+  T -->|订单进入已支付| Z
 ```
 
 | 规则项 | 方案细节 |
@@ -232,7 +222,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A([开始]) --> B["商家提交开始发货"]
+  A([开始]) --> B["商家提交发货"]
   B --> C{"订单是否已支付"}
   C -->|否| D["拒绝并提示订单尚未支付，无法发货"]
   D --> Z([结束])
@@ -245,9 +235,8 @@ flowchart TD
   G -->|是| I{"是否已选择物流服务商且运单号非空"}
   I -->|否| J["拒绝并提示请选择物流服务商并填写运单号"]
   J --> Z
-  I -->|是| K["使用订单固化配送地址并标记开始发货"]
-  K --> SShip([开始发货])
-  SShip --> Z
+  I -->|是| K["使用订单固化配送地址完成发货登记"]
+  K -->|订单进入开始发货| Z
 ```
 
 | 规则项 | 方案细节 |
@@ -273,9 +262,8 @@ flowchart TD
   G --> Z
   F -->|是| H["同一事务完成建单、按快照扣库并按余数清车"]
   H --> I["将所选收货地址固化为该订单配送地址"]
-  I --> J["下单成功"]
-  J --> SPayWait([待支付])
-  SPayWait --> Z
+  I --> J["显示下单成功与订单号"]
+  J -->|同一瞬间进入待支付| Z
 ```
 
 | 规则项 | 方案细节 |
@@ -335,8 +323,7 @@ flowchart TD
   K --> L{"标题是否已填写"}
   L -->|否| M["拒绝并提示请填写标题，同时保留已填写内容"]
   L -->|是| N["生成售后申请单"]
-  N --> SPending([待处理])
-  SPending --> Z([结束])
+  N -->|申请单为待处理| Z([结束])
   D --> Z
   E --> Z
   G --> Z
@@ -358,11 +345,10 @@ flowchart TD
   H -->|退款| J["记录已退款且不改库存"]
   H -->|退货并退款| K["按售后数量回补库存并记录已退款"]
   H -->|换货| L["记录换货且不改库存"]
-  I --> SDone([已处理])
-  J --> SDone
-  K --> SDone
-  L --> SDone
-  SDone --> Z
+  I -->|申请单转为已处理| Z
+  J -->|申请单转为已处理| Z
+  K -->|申请单转为已处理| Z
+  L -->|申请单转为已处理| Z
 ```
 
 | 规则项 | 方案细节 |
@@ -384,15 +370,11 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Start([开始]) --> Op1["系统模拟更新"]
-  Op1 --> SRecv([已揽收])
-  SRecv --> Op2["系统模拟更新"]
-  Op2 --> STransit([运输中])
-  STransit --> Op3["系统模拟更新"]
-  Op3 --> SDelivery([派送中])
-  SDelivery --> Op4["系统模拟更新"]
-  Op4 --> SSigned([已签收])
-  SSigned --> End([结束])
+  Start([开始]) --> Op1["系统模拟更新物流状态"]
+  Op1 -->|已揽收| Op2["系统模拟更新物流状态"]
+  Op2 -->|运输中| Op3["系统模拟更新物流状态"]
+  Op3 -->|派送中| Op4["系统模拟更新物流状态"]
+  Op4 -->|已签收| End([结束])
 ```
 
 | 规则项 | 方案细节 |
@@ -403,11 +385,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Start([开始]) --> OpSubmit["客户提交售后申请单成功"]
-  OpSubmit --> SPending([待处理])
-  SPending --> OpRegister["商家登记售后结果"]
-  OpRegister --> SDone([已处理])
-  SDone --> End([结束])
+  Start([开始]) --> OpSubmit["客户提交售后申请单"]
+  OpSubmit -->|申请单为待处理| OpRegister["商家登记售后结果"]
+  OpRegister -->|申请单转为已处理| End([结束])
 ```
 
 | 当前申请单状态 | 可做操作 | 订单状态 | 库存 |
