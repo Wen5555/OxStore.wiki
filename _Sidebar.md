@@ -55,6 +55,7 @@
 - [个性化需求Sprint Backlog](https://github.com/Wen5555/OxStore/blob/main/docs/iteration2/%E4%B8%AA%E6%80%A7%E5%8C%96%E9%9C%80%E6%B1%82-%E6%8B%8D%E5%8D%96%E6%A8%A1%E5%BC%8F-Sprint%E5%88%86%E5%B7%A5.xlsx)
 - [[挑战需求B Sprint Backlog]]
 - [[挑战需求C Sprint Backlog]]
+- [[Agent+智能体架构升级 Sprint Backlog]]
 
 ## 构建
 - [[构建部署与运行]]
