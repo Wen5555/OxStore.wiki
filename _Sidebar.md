@@ -72,6 +72,7 @@
 - [迭代2·个性化需求-测试计划与报告](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A32%C2%B7%E4%B8%AA%E6%80%A7%E5%8C%96%E9%9C%80%E6%B1%82%E2%80%90%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A)
 - [迭代3-测试计划与报告](https://github.com/Wen5555/OxStore/wiki/%E8%BF%AD%E4%BB%A33%E2%80%90%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A)
 - [[挑战需求C‐测试计划与报告]]
+- [Agent+ 智能体架构升级需求-测试计划与报告](https://github.com/Wen5555/OxStore/wiki/Agent--%E6%99%BA%E8%83%BD%E4%BD%93%E6%9E%B6%E6%9E%84%E5%8D%87%E7%BA%A7%E9%9C%80%E6%B1%82%E2%80%90%E6%B5%8B%E8%AF%95%E8%AE%A1%E5%88%92%E4%B8%8E%E6%8A%A5%E5%91%8A)
 ## 部署
 
 ## 评审报告
